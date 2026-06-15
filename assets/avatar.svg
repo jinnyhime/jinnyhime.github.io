@@ -1,0 +1,56 @@
+<svg width="900" height="900" viewBox="0 0 900 900" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Wonjin Choi avatar</title>
+  <desc id="desc">A stylized avatar with mountains, wind, solar panels, and circuit lines.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1b2b"/>
+      <stop offset="48%" stop-color="#0e443c"/>
+      <stop offset="100%" stop-color="#5ee7b7"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fef3c7"/>
+      <stop offset="100%" stop-color="#facc15"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f2d5c"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="10" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="900" height="900" rx="90" fill="url(#bg)"/>
+
+  <circle cx="690" cy="185" r="86" fill="url(#sun)" opacity="0.98" filter="url(#glow)"/>
+  <path d="M0 660 C120 520 190 500 305 605 C420 715 488 405 650 540 C755 630 810 565 900 455 L900 900 L0 900 Z" fill="#071313" opacity="0.9"/>
+  <path d="M0 615 C105 505 205 470 328 585 C445 695 490 395 646 520 C746 600 818 555 900 450" fill="none" stroke="#8ef6c5" stroke-width="8" opacity="0.85"/>
+  <path d="M0 710 C150 620 270 620 405 735 C530 840 625 640 900 690" fill="none" stroke="#7dd3fc" stroke-width="7" opacity="0.72"/>
+
+  <g transform="translate(145 605) rotate(-11)">
+    <rect x="0" y="0" width="230" height="130" rx="12" fill="url(#panel)" stroke="#dff9ff" stroke-width="5"/>
+    <path d="M0 43 H230 M0 86 H230 M46 0 V130 M92 0 V130 M138 0 V130 M184 0 V130" stroke="#dff9ff" stroke-width="3" opacity="0.72"/>
+  </g>
+
+  <g stroke="#e8fff8" stroke-width="10" stroke-linecap="round" opacity="0.9">
+    <path d="M596 345 C665 300 711 304 760 332"/>
+    <path d="M570 398 C650 360 720 363 800 396"/>
+    <path d="M616 450 C680 420 730 424 785 452"/>
+  </g>
+
+  <g fill="none" stroke="#8ef6c5" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="0.88">
+    <path d="M640 610 H745 Q775 610 775 640 V735"/>
+    <path d="M560 700 H675 Q705 700 705 730 V790"/>
+    <path d="M690 565 V500 H780"/>
+    <circle cx="780" cy="500" r="12" fill="#8ef6c5"/>
+    <circle cx="775" cy="735" r="12" fill="#8ef6c5"/>
+    <circle cx="705" cy="790" r="12" fill="#8ef6c5"/>
+  </g>
+
+  <text x="90" y="165" fill="#eefcf8" font-size="78" font-family="Inter, Arial, sans-serif" font-weight="800">최원진</text>
+  <text x="95" y="232" fill="#b9d2cc" font-size="36" font-family="Inter, Arial, sans-serif">Earth × AI Semiconductor</text>
+</svg>

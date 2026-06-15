@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>최원진 | Earth, Energy & AI Semiconductor</title>
+  <meta name="description" content="최원진의 GitHub Pages 포트폴리오: 지구환경과학, 인공지능반도체, 에너지 데이터, 컴퓨터비전 프로젝트." />
+  <style>
+    :root {
+      --bg: #071313;
+      --bg-soft: #0e2425;
+      --panel: rgba(255, 255, 255, 0.07);
+      --panel-strong: rgba(255, 255, 255, 0.12);
+      --text: #eefcf8;
+      --muted: #b9d2cc;
+      --line: rgba(255, 255, 255, 0.14);
+      --accent: #7dd3fc;
+      --accent-2: #8ef6c5;
+      --accent-3: #facc15;
+      --shadow: 0 24px 70px rgba(0, 0, 0, 0.34);
+      --radius: 24px;
+      --max: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(125, 211, 252, 0.24), transparent 34rem),
+        radial-gradient(circle at 82% 12%, rgba(142, 246, 197, 0.16), transparent 30rem),
+        linear-gradient(135deg, #061112 0%, #0a171a 42%, #10231f 100%);
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -999px;
+      top: 12px;
+      background: var(--accent-2);
+      color: #05201a;
+      padding: 10px 14px;
+      border-radius: 10px;
+      z-index: 999;
+      font-weight: 800;
+    }
+
+    .skip-link:focus {
+      left: 12px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(18px);
+      background: rgba(7, 19, 19, 0.78);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      width: min(100% - 32px, var(--max));
+      margin: 0 auto;
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      background:
+        linear-gradient(135deg, rgba(125, 211, 252, 0.95), rgba(142, 246, 197, 0.95));
+      color: #06201f;
+      display: grid;
+      place-items: center;
+      font-size: 17px;
+      box-shadow: 0 12px 32px rgba(125, 211, 252, 0.22);
+    }
+
+    nav ul {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    nav a {
+      color: var(--muted);
+      font-size: 0.95rem;
+      padding: 8px 11px;
+      border-radius: 999px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    nav a:hover,
+    nav a:focus {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text);
+      outline: none;
+    }
+
+    main {
+      width: min(100% - 32px, var(--max));
+      margin: 0 auto;
+    }
+
+    section {
+      padding: 82px 0;
+      scroll-margin-top: 86px;
+    }
+
+    .hero {
+      min-height: calc(100vh - 72px);
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(260px, 0.8fr);
+      gap: 44px;
+      align-items: center;
+      padding-top: 56px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--accent-2);
+      font-weight: 800;
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--accent-2);
+      box-shadow: 0 0 20px var(--accent-2);
+    }
+
+    h1,
+    h2,
+    h3 {
+      line-height: 1.18;
+      letter-spacing: -0.045em;
+      margin: 0;
+    }
+
+    h1 {
+      font-size: clamp(3.2rem, 9vw, 7.2rem);
+      margin-top: 14px;
+    }
+
+    h2 {
+      font-size: clamp(2rem, 4vw, 3.6rem);
+      margin-bottom: 14px;
+    }
+
+    h3 {
+      font-size: 1.22rem;
+      margin-bottom: 10px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, var(--text), var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: clamp(1.05rem, 2vw, 1.22rem);
+      max-width: 700px;
+      margin: 22px 0 0;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 0 18px;
+      border-radius: 999px;
+      font-weight: 800;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .button.primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #061716;
+      border: 0;
+    }
+
+    .button:hover,
+    .button:focus {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.13);
+      outline: none;
+    }
+
+    .button.primary:hover,
+    .button.primary:focus {
+      background: linear-gradient(135deg, #a5e9ff, #b9ffd9);
+    }
+
+    .profile-card {
+      position: relative;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.06));
+      border-radius: 34px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .profile-card::before {
+      content: "";
+      position: absolute;
+      inset: -90px -110px auto auto;
+      width: 230px;
+      height: 230px;
+      border-radius: 50%;
+      background: rgba(250, 204, 21, 0.22);
+      filter: blur(8px);
+    }
+
+    .avatar-wrap {
+      position: relative;
+      border-radius: 28px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #102a29;
+    }
+
+    .profile-card .card-body {
+      position: relative;
+      margin-top: 18px;
+    }
+
+    .tagline {
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .quick-facts {
+      display: grid;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .fact {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .fact span:first-child {
+      color: var(--muted);
+    }
+
+    .fact span:last-child {
+      font-weight: 800;
+      text-align: right;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    .section-head p {
+      max-width: 680px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .grid.two {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grid.three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.16);
+    }
+
+    .card strong {
+      color: var(--text);
+    }
+
+    .card p {
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .about-card {
+      min-height: 100%;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      min-height: 320px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card::after {
+      content: "";
+      position: absolute;
+      inset: auto -40px -50px auto;
+      width: 150px;
+      height: 150px;
+      background: rgba(125, 211, 252, 0.10);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .project-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .project-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: rgba(142, 246, 197, 0.12);
+      border: 1px solid rgba(142, 246, 197, 0.25);
+      font-size: 1.25rem;
+    }
+
+    .project-card ul,
+    .resume-list,
+    .course-list {
+      margin: 16px 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 9px;
+      color: var(--muted);
+    }
+
+    .project-card li,
+    .resume-list li,
+    .course-list li {
+      position: relative;
+      padding-left: 18px;
+    }
+
+    .project-card li::before,
+    .resume-list li::before,
+    .course-list li::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      position: absolute;
+      left: 0;
+      top: 0.72em;
+      border-radius: 999px;
+      background: var(--accent-2);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 18px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      color: #dffbf4;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+    }
+
+    .timeline {
+      display: grid;
+      gap: 16px;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 160px minmax(0, 1fr);
+      gap: 18px;
+      padding: 22px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: var(--panel);
+    }
+
+    .timeline-item .time {
+      color: var(--accent-2);
+      font-weight: 900;
+    }
+
+    .contact-panel {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .contact-card {
+      background: linear-gradient(135deg, rgba(125, 211, 252, 0.18), rgba(142, 246, 197, 0.11));
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 28px;
+      padding: 26px;
+    }
+
+    .contact-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 14px;
+      color: var(--muted);
+    }
+
+    .contact-row a {
+      font-weight: 900;
+      color: var(--text);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .note {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-top: 16px;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      padding: 34px 0 48px;
+      text-align: center;
+    }
+
+    @media (max-width: 920px) {
+      .hero,
+      .grid.two,
+      .grid.three,
+      .contact-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 38px;
+      }
+
+      .profile-card {
+        max-width: 540px;
+      }
+
+      .section-head {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .timeline-item {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav {
+        min-height: auto;
+        padding: 14px 0;
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      nav ul {
+        justify-content: flex-start;
+      }
+
+      nav a {
+        font-size: 0.88rem;
+        padding: 7px 9px;
+      }
+
+      section {
+        padding: 56px 0;
+      }
+
+      .card,
+      .profile-card,
+      .contact-card,
+      .timeline-item {
+        padding: 20px;
+      }
+
+      .fact {
+        flex-direction: column;
+      }
+
+      .fact span:last-child {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <header>
+    <div class="nav" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Home">
+        <span class="brand-mark">W</span>
+        <span>Wonjin Choi</span>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#resume">CV</a></li>
+          <li><a href="#courses">Courses</a></li>
+          <li><a href="#ai-usage">AI Usage</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home">
+      <div>
+        <span class="eyebrow">Earth Science · AI Semiconductor · Data</span>
+        <h1>최원진<br><span class="gradient-text">Energy & Intelligence</span></h1>
+        <p class="lead">
+          지구환경과학을 기반으로 기상·에너지 데이터를 이해하고, 인공지능반도체 연합전공을 통해
+          소프트웨어와 하드웨어가 만나는 지점을 공부하고 있습니다. 데이터 기반 예측, 컴퓨터비전,
+          신호처리와 임베디드 시스템에 관심이 있습니다.
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href="#projects">프로젝트 보기</a>
+          <a class="button" href="https://github.com/jinnyhime" target="_blank" rel="noreferrer">GitHub @jinnyhime</a>
+        </div>
+      </div>
+
+      <aside class="profile-card" aria-label="Profile summary">
+        <div class="avatar-wrap">
+          <img src="assets/avatar.svg" alt="최원진을 나타내는 산, 바람, 회로 패턴 스타일 아바타" />
+        </div>
+        <div class="card-body">
+          <h2>Choi Wonjin</h2>
+          <p class="tagline">Earth & Environmental Sciences student exploring AI semiconductor systems.</p>
+          <div class="quick-facts">
+            <div class="fact">
+              <span>Major</span>
+              <span>지구환경과학부</span>
+            </div>
+            <div class="fact">
+              <span>Interdisciplinary</span>
+              <span>인공지능반도체</span>
+            </div>
+            <div class="fact">
+              <span>Focus</span>
+              <span>Energy AI · Vision · Systems</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="about">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">About Me</span>
+          <h2>데이터로 자연과 시스템을 연결합니다.</h2>
+        </div>
+        <p>
+          기상과 에너지처럼 변화가 큰 자연 데이터를 모델링하고, 이를 실제 시스템 설계 문제와 연결하는 데 흥미가 있습니다.
+        </p>
+      </div>
+
+      <div class="grid three">
+        <article class="card about-card">
+          <h3>Scientific Background</h3>
+          <p>
+            지구환경과학부에서 자연 현상과 관측 데이터의 맥락을 배우며, 기상·에너지 데이터의 물리적 의미를 함께 고려하는 모델링에 관심을 갖고 있습니다.
+          </p>
+        </article>
+        <article class="card about-card">
+          <h3>AI & Engineering</h3>
+          <p>
+            인공지능반도체 연합전공을 통해 AI 알고리즘뿐 아니라 하드웨어, 전자회로, 디지털 시스템까지 이어지는 계산 시스템의 구조를 공부하고 있습니다.
+          </p>
+        </article>
+        <article class="card about-card">
+          <h3>Building Things</h3>
+          <p>
+            예측 모델, 객체 인식, 웹 프론트엔드, 오디오 신호처리 아이디어를 직접 구현하며 문제를 작게 나누고 실험으로 검증하는 방식을 좋아합니다.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Projects</span>
+          <h2>Projects & Activities</h2>
+        </div>
+        <p>
+          에너지 예측, 멀티카메라 비전, 소리 인식, 웹 개발을 중심으로 한 프로젝트들입니다.
+        </p>
+      </div>
+
+      <div class="grid two">
+        <article class="card project-card">
+          <div class="project-top">
+            <div>
+              <h3>태양광 발전량 예측 및 ESS 운영 전략</h3>
+              <p>기상 데이터와 전력거래 정보를 결합한 지역별 태양광 발전량 예측 및 ESS 최적화.</p>
+            </div>
+            <div class="project-icon" aria-hidden="true">☀️</div>
+          </div>
+          <ul>
+            <li>날씨 관측값과 발전량 데이터를 시간 단위로 정합</li>
+            <li>야간 일조량 0 처리, 적설 조건 보정 등 물리 규칙 기반 결측치 처리</li>
+            <li>XGBoost 회귀, 로그 변환, 주기·lag 피처로 발전량 예측</li>
+            <li>가격·SOC·충방전 제약을 고려한 ESS 운영 전략 설계</li>
+          </ul>
+          <div class="chips">
+            <span class="chip">XGBoost</span>
+            <span class="chip">Feature Engineering</span>
+            <span class="chip">ESS</span>
+            <span class="chip">Energy Data</span>
+          </div>
+        </article>
+
+        <article class="card project-card">
+          <div class="project-top">
+            <div>
+              <h3>풍력발전 예측 공모전 — 바람쌩쌩</h3>
+              <p>LDAPS 예보 데이터를 활용한 풍력발전량 예측 모델링.</p>
+            </div>
+            <div class="project-icon" aria-hidden="true">🌬️</div>
+          </div>
+          <ul>
+            <li>풍속·풍향, 허브 높이 풍속, 공기밀도 보정 발전 잠재량 등 물리 피처 설계</li>
+            <li>Power Curve와 ML 잔차 보정을 결합한 모델 구조 실험</li>
+            <li>풍향 8방위 × 주야간 분할 모델과 글로벌 fallback 모델 구성</li>
+            <li>고출력 구간 가중치를 적용해 경제적 리스크를 반영</li>
+          </ul>
+          <div class="chips">
+            <span class="chip">Wind Power</span>
+            <span class="chip">LDAPS</span>
+            <span class="chip">XGBoost</span>
+            <span class="chip">LightGBM</span>
+          </div>
+        </article>
+
+        <article class="card project-card">
+          <div class="project-top">
+            <div>
+              <h3>무인판매대 재고 관리 시스템</h3>
+              <p>YOLOv7 기반 다중 카메라 객체 인식과 좌표 정합을 활용한 재고 추론.</p>
+            </div>
+            <div class="project-icon" aria-hidden="true">📦</div>
+          </div>
+          <ul>
+            <li>5대 카메라 이미지에서 상품 객체를 탐지하고 이벤트 단위로 통합</li>
+            <li>Homography 변환으로 카메라별 좌표를 하나의 평면 좌표계로 보정</li>
+            <li>IoU 기반 클러스터링으로 중복 탐지와 라벨 불일치를 완화</li>
+            <li>입고·출고 변화와 이벤트 단위 수익 로그를 자동 계산</li>
+          </ul>
+          <div class="chips">
+            <span class="chip">YOLOv7</span>
+            <span class="chip">OpenCV</span>
+            <span class="chip">Homography</span>
+            <span class="chip">Java</span>
+          </div>
+        </article>
+
+        <article class="card project-card">
+          <div class="project-top">
+            <div>
+              <h3>실시간 소리 위치·분류 프로토타입</h3>
+              <p>마이크 어레이, 소리 방향 추정, 음향 분류를 결합한 접근성 아이디어.</p>
+            </div>
+            <div class="project-icon" aria-hidden="true">🎙️</div>
+          </div>
+          <ul>
+            <li>ReSpeaker USB 4-mic와 ODAS를 활용한 360도 소리 방향 추정 설계</li>
+            <li>YAMNet 기반 환경음 분류와 시각화 인터페이스 구상</li>
+            <li>Pyannote와 Faster-Whisper를 활용한 한국어 화자 분리·자막 파이프라인 검토</li>
+          </ul>
+          <div class="chips">
+            <span class="chip">ODAS</span>
+            <span class="chip">Audio AI</span>
+            <span class="chip">ASR</span>
+            <span class="chip">Accessibility</span>
+          </div>
+        </article>
+
+        <article class="card project-card">
+          <div class="project-top">
+            <div>
+              <h3>Netflix Clone</h3>
+              <p>React/JavaScript 기반 웹 프론트엔드 클론 프로젝트.</p>
+            </div>
+            <div class="project-icon" aria-hidden="true">🎬</div>
+          </div>
+          <ul>
+            <li>컴포넌트 기반 UI와 반응형 레이아웃 구현 연습</li>
+            <li>JavaScript, CSS, HTML, TypeScript 기반 프로젝트 구조 경험</li>
+          </ul>
+          <div class="chips">
+            <span class="chip">JavaScript</span>
+            <span class="chip">CSS</span>
+            <span class="chip">HTML</span>
+            <span class="chip">Frontend</span>
+          </div>
+          <p class="note"><a href="https://github.com/jinnyhime/netflix-clone" target="_blank" rel="noreferrer">GitHub repository →</a></p>
+        </article>
+
+        <article class="card project-card">
+          <div class="project-top">
+            <div>
+              <h3>Web Development Practice</h3>
+              <p>about-me, aiblog, bye2money, seminar-2025 등 웹 개발 학습 저장소.</p>
+            </div>
+            <div class="project-icon" aria-hidden="true">🧩</div>
+          </div>
+          <ul>
+            <li>React/Vite 기반 프로젝트와 웹 세미나 자료를 따라가며 개발 흐름 학습</li>
+            <li>GitHub를 활용한 버전 관리와 프로젝트 공개 경험</li>
+          </ul>
+          <div class="chips">
+            <span class="chip">React</span>
+            <span class="chip">Vite</span>
+            <span class="chip">GitHub</span>
+            <span class="chip">Study</span>
+          </div>
+          <p class="note"><a href="https://github.com/jinnyhime" target="_blank" rel="noreferrer">GitHub profile →</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section id="resume">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">CV / Resume</span>
+          <h2>Education, Skills, Experience</h2>
+        </div>
+        <p>
+          수업, 프로젝트, 공모전에서 쌓은 역량을 중심으로 정리했습니다.
+        </p>
+      </div>
+
+      <div class="timeline">
+        <article class="timeline-item">
+          <div class="time">Education</div>
+          <div>
+            <h3>Seoul National University</h3>
+            <p class="tagline">지구환경과학부 · 연합전공 인공지능반도체</p>
+            <ul class="resume-list">
+              <li>기상·에너지 데이터와 물리 기반 해석에 관심</li>
+              <li>AI 알고리즘과 반도체/전자회로/디지털 시스템의 연결 지점 탐구</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="timeline-item">
+          <div class="time">Skills</div>
+          <div>
+            <h3>Programming & Modeling</h3>
+            <ul class="resume-list">
+              <li>Python, Java, JavaScript, HTML/CSS</li>
+              <li>XGBoost, LightGBM, RandomForest, YOLOv7</li>
+              <li>OpenCV, Homography, data preprocessing, feature engineering</li>
+              <li>Git/GitHub, React/Vite 기반 웹 프로젝트</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="timeline-item">
+          <div class="time">Experience</div>
+          <div>
+            <h3>Project-based Learning</h3>
+            <ul class="resume-list">
+              <li>풍력·태양광 발전량 예측 및 ESS 운영 전략 프로젝트</li>
+              <li>다중 카메라 객체 인식 기반 무인판매대 재고 관리 시스템</li>
+              <li>소리 방향 추정 및 실시간 환경음/음성 인식 프로토타입 기획</li>
+              <li>Netflix clone, AI blog 등 웹 개발 실습</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="courses">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Courses</span>
+          <h2>Courses I Plan to Take</h2>
+        </div>
+        <p>
+          인공지능반도체와 시스템 설계 역량을 넓히기 위해 다음 과목들을 수강할 계획입니다.
+        </p>
+      </div>
+
+      <div class="grid three">
+        <article class="card">
+          <h3>반도체소자</h3>
+          <p>트랜지스터와 반도체 소자의 동작 원리를 이해하고, AI 시스템이 구현되는 물리적 기반을 공부합니다.</p>
+        </article>
+        <article class="card">
+          <h3>아날로그전자회로</h3>
+          <p>신호 증폭, 필터링, 센서 인터페이스 등 실제 데이터를 다루는 회로의 기본 구조를 학습합니다.</p>
+        </article>
+        <article class="card">
+          <h3>디지털 시스템 설계 및 실험</h3>
+          <p>디지털 로직과 하드웨어 설계 흐름을 실험으로 익히며 계산 시스템의 구조를 이해합니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="ai-usage">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">AI Usage</span>
+          <h2>How AI Helped</h2>
+        </div>
+        <p>
+          이 웹사이트 초안은 AI 도구를 활용해 구조와 문구를 빠르게 만들고, 이후 내용을 직접 검토해 수정하는 방식으로 제작했습니다.
+        </p>
+      </div>
+
+      <article class="card">
+        <h3>Tool: ChatGPT</h3>
+        <p>
+          Prompt: “Build a responsive GitHub Pages personal website for Choi Wonjin. Include About Me, Projects, Contact, CV/Resume,
+          planned courses, and an AI Usage section. Use the provided project descriptions about renewable energy forecasting,
+          multi-camera object detection, audio AI, and web development practice.”
+        </p>
+      </article>
+    </section>
+
+    <section id="contact">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Contact</span>
+          <h2>Let’s Connect</h2>
+        </div>
+      </div>
+
+      <div class="contact-panel">
+        <article class="contact-card">
+          <h3>GitHub</h3>
+          <p class="tagline">코드와 학습 프로젝트를 정리하고 있습니다.</p>
+          <div class="contact-row">
+            <span>Profile:</span>
+            <a href="https://github.com/jinnyhime" target="_blank" rel="noreferrer">@jinnyhime</a>
+          </div>
+        </article>
+
+        <article class="contact-card">
+          <h3>Public Contact</h3>
+          <p class="tagline">
+            개인정보 보호를 위해 전화번호는 이 공개 페이지에 표시하지 않았습니다. 필요하면 이메일이나 다른 공개 연락처를 추가하세요.
+          </p>
+          <div class="contact-row">
+            <span>Preferred:</span>
+            <a href="https://github.com/jinnyhime" target="_blank" rel="noreferrer">GitHub message / profile</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Choi Wonjin. Built for GitHub Pages.</p>
+  </footer>
+</body>
+</html>
